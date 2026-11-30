@@ -43,7 +43,7 @@ use App\Persona;
 						$color = "color:black";
 					}
 					if($v->contratista_id>0){
-						$personal2.=utf8_encode(str_replace("'", "", $v->persona))."(".$v->contratista->propietario2.") ";
+						$personal2.=utf8_encode(str_replace("'", "", $v->persona))."(".($v->contratista->propietario2 ?? $v->empresa).") ";
 					}else{
 						$personal2.=utf8_encode(str_replace("'", "", $v->persona))."(".$v->empresa.") ";
 					}
@@ -58,7 +58,7 @@ use App\Persona;
 						$colorconductor = "color:black";
 					}
 					if($v->contratista_id>0){
-						$conductor=utf8_encode(str_replace("'", "", $v->persona))."(".$v->contratista->propietario2.") ";
+						$conductor=utf8_encode(str_replace("'", "", $v->persona))."(".($v->contratista->propietario2 ?? $v->empresa).") ";
 					}else{
 						$conductor=utf8_encode(str_replace("'", "", $v->persona))."(".$v->empresa.") ";
 					}
