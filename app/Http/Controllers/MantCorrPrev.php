@@ -384,10 +384,11 @@ class MantCorrPrev extends Controller
             'unidad_placa' => (new RulePlacaExist()),
             'k_inicial' => 'required|numeric|min:0',
             //'k_final' => 'required|numeric|min:' . ($min + 1),
+            'k_final' => 'nullable|numeric|gt:0',
             'lider_area' => 'required|max:300',
             'conductor_id' => 'exists:App\Conductor,id',
             'hora_inicio' => 'required',
-            'hora_fin' => 'required|date_format:H:i|after:hora_inicio',
+            'hora_fin' => 'required_with:k_final|nullable|date_format:H:i|after:hora_inicio',
             'ua_id_trabajo' => 'required',
         );
 
@@ -403,6 +404,9 @@ class MantCorrPrev extends Controller
             'k_inicial.min' => 'El kilometraje inicial ingresado es incorrecto',
             //'k_final.required' => 'Debe ingresar un kilometraje final',
             //'k_final.min' => 'El kilometraje final ingresado es incorrecto',
+            'k_final.numeric' => 'El kilometraje final ingresado es incorrecto',
+            'k_final.gt' => 'El kilometraje final no puede ser 0',
+            'hora_fin.required_with' => 'Debe indicar una hora de fin si ingresa un kilometraje final',
             'lider_area.required' => 'Debe ingresar un lider de area',
             'lider_area.max' => 'El nombre del lider de area debe tener max. 300 caracteres',
             'conductor_id.exists' => 'Debe ingresar un conductor',
